@@ -266,9 +266,21 @@ body {
         width: calc(100% - 2rem);
     }
 
+    .category-links {
+        flex-wrap: nowrap;
+        gap: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
     .category-link {
-        padding-inline: 0.45rem;
-        font-size: 0.9rem;
+        flex: 1 0 auto;
+        justify-content: center;
+        padding-inline: 0.28rem;
+        font-size: clamp(0.72rem, 3.2vw, 0.86rem);
+        white-space: nowrap;
     }
 }
 

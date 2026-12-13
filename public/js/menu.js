@@ -6,11 +6,18 @@ const menuSections = document.querySelector('#menu-sections');
 const dishTemplate = document.querySelector('#dish-card-template');
 const emptyMenu = document.querySelector('#empty-menu');
 const priceFormat = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 2 });
+const loadDishImagesImmediately = window.matchMedia('(max-width: 37.5rem)').matches;
 
 function createDishCard(dish) {
     const card = dishTemplate.content.firstElementChild.cloneNode(true);
+    const image = card.querySelector('.dish-image');
 
-    card.querySelector('.dish-image').src = `./public/images/menu/${dish.image}`;
+    if (loadDishImagesImmediately) {
+        image.loading = 'eager';
+        image.decoding = 'auto';
+    }
+    image.src = `./public/images/menu/${dish.image}?v=3`;
+
     card.querySelector('.dish-name').textContent = dish.name;
     card.querySelector('.dish-price').textContent = `${priceFormat.format(dish.price)} ${menuData.currency}`;
     card.querySelector('.dish-description').textContent = dish.description;
