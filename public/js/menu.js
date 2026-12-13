@@ -65,7 +65,9 @@ function connectSectionNavigation() {
 
     function setActive(entry) {
         if (entry !== activeSection) {
-            activeSection?.link.removeAttribute('aria-current');
+            if (activeSection) {
+                activeSection.link.removeAttribute('aria-current');
+            }
             entry.link.setAttribute('aria-current', 'location');
             activeSection = entry;
             positionIndicator();
@@ -85,10 +87,16 @@ function connectSectionNavigation() {
         const endProgress = scrollRange > 0 ? Math.max(0, 1 - distanceToEnd / endRange) : 0;
 
         // Near the page end, titles can still become active if they cannot reach the sticky bar.
-        const lastHeadingTop = sections.at(-1).section.getBoundingClientRect().top;
+        const lastHeadingTop = sections[sections.length - 1].section.getBoundingClientRect().top;
         const readingLine = readingStart + Math.max(0, lastHeadingTop - distanceToEnd - readingStart) * endProgress + 1;
-        const current = sections.findLast(({ section }) => section.getBoundingClientRect().top <= readingLine);
-        setActive(current ?? sections[0]);
+        let current = sections[0];
+        for (const entry of sections) {
+            if (entry.section.getBoundingClientRect().top > readingLine) {
+                break;
+            }
+            current = entry;
+        }
+        setActive(current);
     }
 
     function updateLayout() {
@@ -109,7 +117,7 @@ function connectSectionNavigation() {
             }
 
             event.preventDefault();
-            entry.section.scrollIntoView({ block: 'start', behavior: 'instant' });
+            entry.section.scrollIntoView({ block: 'start' });
             linkedScrollPosition = window.scrollY;
             setActive(entry);
         });
@@ -124,9 +132,13 @@ function connectSectionNavigation() {
         }
     }, { passive: true });
 
-    const menuLayout = new ResizeObserver(updateLayout);
-    menuLayout.observe(menuTop);
-    menuLayout.observe(menuSections);
+    if (typeof ResizeObserver === 'function') {
+        const menuLayout = new ResizeObserver(updateLayout);
+        menuLayout.observe(menuTop);
+        menuLayout.observe(menuSections);
+    } else {
+        window.addEventListener('resize', updateLayout);
+    }
 }
 
 if (sections.length > 0) {
