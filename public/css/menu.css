@@ -1,0 +1,293 @@
+:root {
+    --brand-dark: #123f3d;
+    --brand-yellow: #fff0ae;
+    --menu-background: #fff;
+    --dish-background: #fffaed;
+    --menu-border: #e0e8e5;
+    --menu-muted: #52635a;
+    --intro-fade-duration: 280ms;
+    --menu-ease: cubic-bezier(0.2, 0.65, 0.3, 1);
+    font-family: system-ui, sans-serif;
+    color: var(--brand-dark);
+    background-color: var(--menu-background);
+}
+
+body {
+    margin: 0;
+}
+
+.show-intro {
+    overflow: hidden;
+}
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    background-color: var(--menu-background);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--intro-fade-duration) ease-out,
+        visibility 0s var(--intro-fade-duration);
+}
+
+.show-intro .intro {
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+}
+
+.show-intro .menu-page {
+    visibility: hidden;
+}
+
+.menu-heading {
+    transition: transform 400ms var(--menu-ease);
+}
+
+.intro-content {
+    display: grid;
+    justify-items: center;
+}
+
+.intro-logo {
+    display: block;
+    width: clamp(12rem, 58vw, 26rem);
+    height: auto;
+    filter: brightness(0) invert(17%) sepia(100%) saturate(267%) hue-rotate(129deg);
+}
+
+.intro-caption {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.show-intro .menu-heading {
+    transform: translateY(0.4rem);
+}
+
+.content-width {
+    width: min(68rem, calc(100% - 3rem));
+    margin-inline: auto;
+}
+
+.menu-top {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background-color: var(--menu-background);
+}
+
+.menu-header {
+    border-block-end: 1px solid var(--brand-dark);
+    color: var(--brand-yellow);
+    background-color: var(--brand-dark);
+}
+
+.menu-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    gap: 1rem;
+}
+
+.menu-logo {
+    display: block;
+    width: 5.5rem;
+    height: auto;
+}
+
+.menu-heading h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.category-navigation {
+    border-block-end: 1px solid var(--menu-border);
+}
+
+.category-links {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(0.3rem, 2vw, 1.3rem);
+}
+
+.category-link {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 3rem;
+    max-width: 100%;
+    padding: 0.5rem clamp(0.55rem, 1.5vw, 1.15rem);
+    color: var(--menu-muted);
+    text-decoration: none;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.category-link:hover {
+    color: var(--brand-dark);
+    background-color: color-mix(in srgb, var(--brand-dark) 5%, transparent);
+}
+
+.category-link[aria-current="location"] {
+    color: var(--brand-dark);
+}
+
+.category-link:focus-visible {
+    outline: 2px solid var(--brand-dark);
+    outline-offset: -3px;
+}
+
+.category-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--indicator-width, 0px);
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background-color: var(--brand-dark);
+    transform: translate(var(--indicator-x, 0px), var(--indicator-y, 0px));
+    transition: transform 280ms var(--menu-ease), width 280ms var(--menu-ease);
+    pointer-events: none;
+}
+
+.menu-catalog {
+    padding-block: clamp(1.3rem, 3vw, 2.15rem) clamp(2.75rem, 12vh, 6rem);
+}
+
+.menu-sections {
+    display: grid;
+    gap: clamp(1.8rem, 4vw, 3.3rem);
+}
+
+.menu-section {
+    min-width: 0;
+    scroll-margin-block-start: var(--section-offset, 4rem);
+}
+
+.menu-section-title {
+    margin: 0 0 0.8rem;
+    font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+    line-height: 1.4;
+}
+
+.dish-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.65rem, 1.4vw, 1.1rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dish-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.7rem, 1.8vw, 1.2rem);
+    min-width: 0;
+    padding: clamp(0.55rem, 1.2vw, 0.85rem);
+    border: 1px solid var(--menu-border);
+    border-radius: 0.85rem;
+    background-color: var(--dish-background);
+    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms var(--menu-ease);
+}
+
+.dish-image {
+    display: block;
+    width: clamp(4.4rem, 21vw, 7.5rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 0.55rem;
+    background-color: var(--menu-border);
+}
+
+.dish-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.24rem 0.6rem;
+    padding-inline-end: 0.15rem;
+}
+
+.dish-name,
+.dish-price,
+.dish-description {
+    margin: 0;
+}
+
+.dish-name {
+    font-size: clamp(1.05rem, 1.65vw, 1.3rem);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.dish-price {
+    font-size: clamp(0.85rem, 1.4vw, 1rem);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.dish-description {
+    grid-column: 1 / -1;
+    color: var(--menu-muted);
+    font-size: clamp(0.86rem, 1.25vw, 0.96rem);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.empty-menu {
+    margin: 0;
+    color: var(--menu-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dish-card:hover {
+        border-color: color-mix(in srgb, var(--brand-dark) 35%, var(--menu-border));
+        background-color: color-mix(in srgb, var(--brand-dark) 2%, var(--dish-background));
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--brand-dark) 9%, transparent);
+        transform: translateY(-2px);
+    }
+}
+
+@media (max-width: 37.5rem) {
+    .content-width {
+        width: calc(100% - 2rem);
+    }
+
+    .category-link {
+        padding-inline: 0.45rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (min-width: 43rem) {
+    .dish-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro,
+    .menu-heading,
+    .category-link,
+    .category-indicator,
+    .dish-card {
+        transition: none;
+    }
+
+    .dish-card:hover {
+        transform: none;
+    }
+}

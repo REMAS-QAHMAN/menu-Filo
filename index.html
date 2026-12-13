@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Filo | المنيو</title>
+    <link rel="stylesheet" href="./public/css/menu.css">
+    <script src="./public/js/intro.js"></script>
+    <script src="./public/js/menu-data.js" defer></script>
+    <script src="./public/js/menu.js" defer></script>
+</head>
+<body>
+    <div class="intro">
+        <div class="intro-content">
+            <img class="intro-logo" src="./public/images/filo-logo.png" alt="Filo" width="1774" height="887" fetchpriority="high">
+            <p class="intro-caption">القائمة <span aria-hidden="true">|</span> <span lang="en" dir="ltr">menu</span></p>
+        </div>
+    </div>
+
+    <div class="menu-page">
+        <div class="menu-top">
+            <header class="menu-header">
+                <div class="menu-heading content-width">
+                    <h1 id="menu-title">القائمة</h1>
+                    <img class="menu-logo" src="./public/images/filo-logo.png" alt="Filo" width="1774" height="887">
+                </div>
+            </header>
+
+            <nav class="category-navigation" aria-label="أقسام القائمة" hidden>
+                <div class="category-links content-width" id="category-links">
+                    <span class="category-indicator" aria-hidden="true"></span>
+                </div>
+            </nav>
+        </div>
+
+        <main class="menu-catalog content-width" aria-labelledby="menu-title">
+            <div class="menu-sections" id="menu-sections"></div>
+            <p class="empty-menu" id="empty-menu" hidden>ما فيه أصناف في القائمة حاليًا.</p>
+            <noscript><p>فعّلي JavaScript لعرض الأطباق والأقسام.</p></noscript>
+        </main>
+    </div>
+
+    <template id="dish-card-template">
+        <li class="dish-card">
+            <img class="dish-image" alt="" loading="lazy" decoding="async">
+            <div class="dish-details">
+                <h3 class="dish-name"></h3>
+                <p class="dish-price"></p>
+                <p class="dish-description"></p>
+            </div>
+        </li>
+    </template>
+</body>
+</html>
